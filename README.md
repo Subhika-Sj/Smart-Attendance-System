@@ -81,15 +81,3 @@ Three roles enforced at the method level via `@PreAuthorize`:
 | Deployment | Docker Compose | MySQL + Redis + App, one command |
 
 ---
-
-## 🔒 Security
-
-- **Stateless JWT** — no server-side session, `SessionCreationPolicy.STATELESS`
-- **HMAC-SHA256** signing on every QR payload — forged QR codes are rejected before any DB lookup
-- **Refresh token rotation** — old token is revoked the moment a new one is issued
-- **Account lockout** — 5 failed logins locks the account, requiring admin intervention
-- **Token blacklist** — logout immediately invalidates the access token via Redis, with TTL matching remaining token life
-- **Method-level RBAC** — every endpoint declares its allowed roles via `@PreAuthorize`, not just route-level filtering
-
----
-
